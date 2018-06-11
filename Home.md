@@ -1,0 +1,5 @@
+# Eclipse EE4J Servlet API
+Welcome to the servlet-api wiki!
+
+## Meeting Minutes
+* 2018-06-11 Kickoff meeting 
