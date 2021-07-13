@@ -20,6 +20,8 @@ Per RFC 7230, section 5.1 any `[ "#" fragment ]` is ignored as it is for client 
 The return value of `getRequestURI()` is the URI at this point in the processing. i.e. any query string and fragment have been removed but the URI is otherwise unchanged.
 
 ### Path parameters
+See [Path Parameters & RFCs](https://github.com/eclipse-ee4j/servlet-api/wiki/Path-parameters)
+
 Neither RFC 7230 nor RFC 2616 makes any mention of path parameters. There is a reference to them in RFC 3986, section 3.3 but no formal definition. RFC 2396 has a slightly more formal definition of
 ```
 segment       = *pchar *( ";" param )
@@ -39,6 +41,11 @@ Given the Servlet specifications original reliance on RFC 2396 and the text from
 - if there is demand, and I don't think there is, we could implement [issue #67](https://github.com/eclipse-ee4j/servlet-api/issues/67) but I am currently leaning towards WONTFIX for that issue.
 
 This means that path parameters would appear in `getRequestURI()` but not in `getContextPath()`, `getServletPath()` or `getPathInfo()`.
+
+An alternative would be:
+- Parse the URI to extract (and remove from the URI) any session ID passed as a path parameter.
+- Leave all other path parameters as is. Context paths and Servlet paths that included path parameters would not match, resulting in 404s. Path parameters in the pathInfo would be included in the call to getPathInfo() and the app would need to parse them if required.
+
 
 ## Examples
 
