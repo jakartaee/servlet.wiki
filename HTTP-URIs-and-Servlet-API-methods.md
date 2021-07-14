@@ -44,8 +44,17 @@ This means that path parameters would appear in `getRequestURI()` but not in `ge
 
 An alternative would be:
 - Parse the URI to extract (and remove from the URI) any session ID passed as a path parameter.
-- Leave all other path parameters as is. Context paths and Servlet paths that included path parameters would not match, resulting in 404s. Path parameters in the pathInfo would be included in the call to getPathInfo() and the app would need to parse them if required.
+- Leave all other path parameters as is. Context paths and Servlet paths that included path parameters would not match (unless the context path or servlet mapping included the path parameter), resulting in 404s. Path parameters in the pathInfo would be included in the call to getPathInfo() and the app would need to parse them if required.
 
+| Option | Strip out path parameters | Retain path parameters |
+|---|---|---|
+|jsessionid|Only appears in `getRequestURI()`|Only appears in `getRequestURI()`|
+|Application path parameters|Parse from `getRequestURI()`|Parse `getRequestURI()` or `getContextPath()`/`getServletPath()`/`getPathInfo()` as appropriate|
+|Security concerns|Potential problems with reverse proxies with segments like `/..;/`|No issues with reverse proxies as HTTP considers the segment (including path parameters) to be opaque|
+|RFCs|Not consistent with current RFCs for URI and HTTP|Consistent with current RFCs for URI and HTTP|
+|RFCs|Because 3986 says *any* reserved character can be used to delimit a path parameter, removing all parameters could be tricky|Not a concern as nothing needs to be removed|
+|Backwards compatibility|Would break any app that was parsing path parameters from anywhere other than `getRequestURI()`|Would break any app that used path parameters but expected them not to be present in `getContextPath()`, `getServletPath()` or `getPathInfo()`|
+|%nn decoding|Simplifies as only %2f needs careful handling in path|%nn encoding of any reserved character needs careful handling|
 
 ## Examples
 
@@ -55,4 +64,4 @@ An alternative would be:
 |`"/context/servlet/path?a=b#fragment"`|`"/context/servlet/path"`|`"/context"`|`"/servlet"`|`"/path"`|`"a=b"`|Fragments are ignored|
 |`"/context/servlet/path"`|`"/context/servlet/path"`|`"/context"`|`"/servlet"`|`"/path"`|`null`|No query string|
 |`"/context/servlet/path?"`|`"/context/servlet/path"`|`"/context"`|`"/servlet"`|`"/path"`|`""`|Empty query string|
-|`"/context;c=d/servlet/path?a=b"`|`"/context;c=d/servlet/path"`|`"/context"`|`"/servlet"`|`"/path"`|`"a=b"`|Path parameters are removed once the return value for `getRequestURI()` has been determined|
+|`"/context;c=d/servlet/path?a=b"`|`"/context;c=d/servlet/path"`|`"/context"`|`"/servlet"`|`"/path"`|`"a=b"`|Assumes option 1 for path parameters (removed once the return value for `getRequestURI()` has been determined)|
