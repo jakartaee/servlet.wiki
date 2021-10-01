@@ -1,0 +1,7 @@
+- [Home](https://github.com/eclipse-ee4j/servlet-api/wiki)
+- Meetings
+  - [2018-06-11](https://github.com/eclipse-ee4j/servlet-api/wiki/Meetings-2018-06-11)
+- URIs and API methods
+  - Old discussions
+    - [HTTP URIs and Servlet API methods](https://github.com/eclipse-ee4j/servlet-api/wiki/HTTP-URIs-and-Servlet-API-methods)
+    - [Path parameters](https://github.com/eclipse-ee4j/servlet-api/wiki/Path-parameters)
