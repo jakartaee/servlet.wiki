@@ -9,7 +9,7 @@ https-URI = "https:" "//" authority path-abempty [ "?" query ] [ "#" fragment ]
 ```
 with each of those elements defined by RFC 3986.
 
-### Fragements
+### Fragments
 Per RFC 7230, section 5.1 any `[ "#" fragment ]` is ignored as it is for client side processing only.
 
 ### Query string
