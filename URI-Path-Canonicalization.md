@@ -1,9 +1,9 @@
 Once agreed, the following text will be added to the Servlet specification at the start of section 12.
 
-## URI Canonicalization
-The process described here adapts and extends the URI canonicalization process described in RFC 3986 to create a standard Servlet URI canonicalization process that ensures that URIs can be mapped to Servlets, Filters and security constraints in an unambiguous manner. It is also intended to provide information to reverse proxy implementations so they are aware of how requests they pass to servlet containers will be processed.
+## URI Path Canonicalization
+The process described here adapts and extends the URI canonicalization process described in RFC 3986 to create a standard Servlet URI path canonicalization process that ensures that URIs can be mapped to Servlets, Filters and security constraints in an unambiguous manner. It is also intended to provide information to reverse proxy implementations so they are aware of how requests they pass to servlet containers will be processed.
 
-Servlet containers may implement the standard Servlet URI Canonicalization in any manner they see fit as long as the end result is identical to the end result as described here. Servlet containers may provide container specific configuration options to vary the standard canonicalization process. Any such variations may have security implications and both Servlet container implementors and users are advised to be sure that they understand the implications of any such container specific canonicalization options.
+Servlet containers may implement the standard Servlet URI path canonicalization in any manner they see fit as long as the end result is identical to the end result of the process described here. Servlet containers may provide container specific configuration options to vary the standard canonicalization process. Any such variations may have security implications and both Servlet container implementors and users are advised to be sure that they understand the implications of any such container specific canonicalization options.
 
 ### Stage 1a: HTTP/1.1 requests
 The URI is extracted from the `request-target` as defined by RFC 7230. URIs in `origin-form` or `asterisk-form` are passed unchanged to stage 2. URIs in `absolute-form` have the protocol and authority removed to convert them to `origin-form` and are then passed to stage 2. URIs in `authority-form` are outside of the scope of this specification.
@@ -16,13 +16,13 @@ Containers may support other protocols. Containers should extract an appropriate
 
 ### Stage 2: Decoding of unreserved characters in `%nn` form
 URIs containing the following sequences must be rejected with a 400 response:
-- `%2F`
-- `%2C`
-
+- `"%2F"`
+- `"%5C"`
+- `"\"`
 Any `%nn` sequences encoding `unreserved` characters as defined by RFC 3986 must be decoded.
 
 ### Stage 3: Collapse sequences of multiple `"/"` characters
-> **WARNING** Swapping the order of stage 3 and stage 4 may be significant. Consider `/aaa/bbb//../`.
+> **WARNING** Swapping the order of stage 3 and stage 4 may be significant. Consider `"/aaa/bbb//../"`.
 
 Any sequence of more than one `"/"` character in the URI must be replaced with a single `"/"`.
 
@@ -37,8 +37,8 @@ Sequences of the form `"/" segment "/../"` must be replaced with `"/"`. If there
 ### Stage 5: Removal of path parameters
 Sequences of the form `"/" *(unreserved / pct-encoded / ":" / "@") sub-delim *(pchar) "/"` must have the characters from and including the `sub-delim` to the end of the segment removed.
 
-### Stage 6: Decoding of remaining %nn sequences
-Any remaining %nn sequences must be decoded.
+### Stage 6: Decoding of remaining `%nn` sequences
+Any remaining `%nn` sequences must be decoded.
 
 ### Stage 7: Result
 The resulting URI is then used for all subsequent mapping (web applications, servlet, filters and security constraints).
