@@ -1,4 +1,4 @@
-Once agreed, the following text will be added to the Servlet specification at the start of section 12.
+Once agreed, the following text will be added to the Servlet specification at the start of section 12. See also [issue 18](https://github.com/eclipse-ee4j/servlet-api/issues/18) for background and discussion.
 
 ## URI Path Canonicalization
 The process described here adapts and extends the URI canonicalization process described in [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986) to create a standard Servlet URI path canonicalization process that ensures that URIs can be mapped to Servlets, Filters and security constraints in an unambiguous manner. It is also intended to provide information to reverse proxy implementations so they are aware of how requests they pass to servlet containers will be processed.
