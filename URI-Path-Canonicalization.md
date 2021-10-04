@@ -19,6 +19,7 @@ URIs containing the following sequences must be rejected with a 400 response:
 - `"%2F"`
 - `"%5C"`
 - `"\"`
+
 Any `%nn` sequences encoding `unreserved` characters as defined by RFC 3986 must be decoded.
 
 ### Stage 3: Collapse sequences of multiple `"/"` characters
