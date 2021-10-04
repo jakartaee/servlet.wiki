@@ -9,7 +9,7 @@ Servlet containers may implement the standard Servlet URI path canonicalization 
 The URI is extracted from the `request-target` as defined by [RFC 7230](https://datatracker.ietf.org/doc/html/rfc7230#section-3.1.1). URIs in `origin-form` or `asterisk-form` are passed unchanged to stage 2. URIs in `absolute-form` have the protocol and authority removed to convert them to `origin-form` and are then passed to stage 2. URIs in `authority-form` are outside of the scope of this specification.
 
 ### Stage 1b: HTTP/2 requests
-The URI is the `:path` pseudo header as defined by RFC 7540 and is passed unchanged to stage 2.
+The URI is the `:path` pseudo header as defined by [RFC 7540](https://datatracker.ietf.org/doc/html/rfc7540#section-8.1.2.3) and is passed unchanged to stage 2.
 
 ### Stage 1c: Other protocols
 Containers may support other protocols. Containers should extract an appropriate URI for the request from the protocol and pass it to stage 2.
