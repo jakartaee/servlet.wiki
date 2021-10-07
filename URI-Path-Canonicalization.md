@@ -35,6 +35,8 @@ Sequences of the form `"/" segment "/../"` must be replaced with `"/"`. If there
 ### Stage 5: Removal of path parameters
 Sequences of the form `"/" *(unreserved / pct-encoded / ":" / "@") sub-delim *(pchar) "/"` must have the characters from and including the `sub-delim` to the end of the segment removed.
 
+> TODO How do we handle URIs like `/foo/;/bar`?  I think as currently written we end up with `/foo//bar` ?
+
 ### Stage 6: Final Decoding of remaining `%nn` sequences
 Any remaining `%nn` sequences should be decoded, although some containers may be configured to leave some specific characters encoded (eg. the characters '/' and '%' may be left decoded by some container configuration).   The resulting octet sequence is converted to a character sequence using UTF-8 decoding.
 
@@ -49,4 +51,5 @@ By default the set of rejected sequences must include:
  + `/..;`
  + `/%2E`, `%2e`
  + `/%2E%2E`, `%2E%2e`, `%2e%2E`, `%2e%2e`
+A container or context may be configured to have a different set of rejected sequences.
  
