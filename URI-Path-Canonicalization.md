@@ -18,6 +18,7 @@ Containers may support other protocols. Containers should extract an appropriate
 ### Stage 2: Decoding of unreserved characters.
 Characters encoded in `%nn` form, other than those identified as reserved by [RFC 3986 2.2](https://datatracker.ietf.org/doc/html/rfc3986#section-2.2) are decoded as octet sequences.
 Reserved characters are left in the `%nn` form.
+> TODO  Do we need to leave as an octet sequence at this point, in case some of the encoded reserved characters are part of a UTF-8 sequence? If not, then perhaps we convert to characters here?
 
 ### Stage 3: Collapse sequences of multiple `"/"` characters
 > **WARNING** Swapping the order of stage 3 and stage 4 may be significant. Consider `"/aaa/bbb//../"`.
