@@ -16,9 +16,8 @@ The URI is the `:path` pseudo header as defined by [RFC 7540](https://datatracke
 Containers may support other protocols. Containers should extract an appropriate URI for the request from the protocol and pass it to stage 2.
 
 ### Stage 2: Decoding of unreserved characters.
-Characters encoded in `%nn` form, other than those identified as reserved by [RFC 3986 2.2](https://datatracker.ietf.org/doc/html/rfc3986#section-2.2) are decoded as octet sequences.
-Reserved characters are left in the `%nn` form.
-> TODO  Do we need to leave as an octet sequence at this point, in case some of the encoded reserved characters are part of a UTF-8 sequence? If not, then perhaps we convert to characters here?
+Characters encoded in `%nn` form, other than those identified as reserved by [RFC 3986 2.2](https://datatracker.ietf.org/doc/html/rfc3986#section-2.2) are decoded and the resulting octet sequences is converted to a character sequence using the UTF-8 encoding. Reserved characters are left in the `%nn` form.
+> Note that reserved characters cannot be part of a UTF-8 character sequence as all such sequences are comprised of negative octets.
 
 ### Stage 3: Collapse sequences of multiple `"/"` characters
 > **WARNING** Swapping the order of stage 3 and stage 4 may be significant. Consider `"/aaa/bbb//../"`.
@@ -39,7 +38,7 @@ Sequences of the form `"/" *(unreserved / pct-encoded / ":" / "@") sub-delim *(p
 > TODO How do we handle URIs like `/foo/;/bar`?  I think as currently written we end up with `/foo//bar` ?
 
 ### Stage 6: Final Decoding of remaining `%nn` sequences
-Any remaining `%nn` sequences should be decoded, although some containers may be configured to leave some specific characters encoded (eg. the characters '/' and '%' may be left decoded by some container configuration).   The resulting octet sequence is converted to a character sequence using UTF-8 decoding.
+Any remaining `%nn` sequences should be decoded, although some containers may be configured to leave some specific characters encoded (eg. the characters '/' and '%' may be left decoded by some container configuration).
 
 ### Stage 7: Mapping URI to context and resource
 The decoded path is used to map the request to a context and resource within the context. This form of the URI path is used for all subsequent mapping (web applications, servlet, filters and security constraints).
