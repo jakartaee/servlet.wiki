@@ -51,5 +51,6 @@ By default the set of rejected sequences must include:
  + `/..;`
  + `/%2E`, `%2e`
  + `/%2E%2E`, `%2E%2e`, `%2e%2E`, `%2e%2e`
+> TODO should we also by default reject non visible and/or control characters ?
 A container or context may be configured to have a different set of rejected sequences.
  
