@@ -1,3 +1,7 @@
+
+**MOVING TO A PR. DO NOT EDIT!!!**
+
+
 Once agreed, the following text will be added to the Servlet specification at the start of section 12. See also [issue 18](https://github.com/eclipse-ee4j/servlet-api/issues/18) for background and discussion.
 
 ## URI Path Canonicalization
