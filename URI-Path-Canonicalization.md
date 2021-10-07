@@ -21,7 +21,9 @@ A fragment in the path is indicated by the first occurrence of a '#' character. 
 
 ### Stage 2: Decoding of non special characters.
 Characters other than `/`, `;` and `%` that are encoded in `%nn` form are decoded and the resulting octet sequences is treated as UTF-8 and converted to a character sequence.
+
 > Note that special characters cannot be part of a UTF-8 character sequence as all such sequences are comprised of negative octets.
+
 > Note this is not reserved characters as defined by RFC3986, as that does not include `%` and includes many characters we don't care about. Avoiding a second decoding is worthwhile.
 
 ### Stage 3: Collapse sequences of multiple `"/"` characters
