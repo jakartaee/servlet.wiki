@@ -19,10 +19,10 @@ Containers may support other protocols. Containers should extract an appropriate
 The URI is split by the first occurrence of any '?' character to path and query.  The query is preserved for later handling and the following steps applied to the path.
 A fragment in the path is indicated by the first occurrence of a '#' character.  Any '#' character and following fragment is removed from the path and discarded. 
 
-### Stage 2: Decoding of unreserved characters.
-Characters encoded in `%nn` form, other than those identified as reserved by [RFC 3986 2.2](https://datatracker.ietf.org/doc/html/rfc3986#section-2.2) are decoded and the resulting octet sequences is converted to a character sequence using the UTF-8 encoding. Reserved characters are left in the `%nn` form.
-> Note that reserved characters cannot be part of a UTF-8 character sequence as all such sequences are comprised of negative octets.
-> TODO since we have already stripped query and fragment, it is really only `/` that we need to leave encoded.  Oh and probably `%` even though that is not reserved.
+### Stage 2: Decoding of non special characters.
+Characters other than `/`, `;` and `%` that are encoded in `%nn` form are decoded and the resulting octet sequences is treated as UTF-8 and converted to a character sequence.
+> Note that special characters cannot be part of a UTF-8 character sequence as all such sequences are comprised of negative octets.
+> Note this is not reserved characters as defined by RFC3986, as that does not include `%` and includes many characters we don't care about. Avoiding a second decoding is worthwhile.
 
 ### Stage 3: Collapse sequences of multiple `"/"` characters
 > **WARNING** Swapping the order of stage 3 and stage 4 may be significant. Consider `"/aaa/bbb//../"`.
