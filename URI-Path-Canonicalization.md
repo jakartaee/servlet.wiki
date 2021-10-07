@@ -5,22 +5,19 @@ The process described here adapts and extends the URI canonicalization process d
 
 Servlet containers may implement the standard Servlet URI path canonicalization in any manner they see fit as long as the end result is identical to the end result of the process described here. Servlet containers may provide container specific configuration options to vary the standard canonicalization process. Any such variations may have security implications and both Servlet container implementors and users are advised to be sure that they understand the implications of any such container specific canonicalization options.
 
-### Stage 1a: HTTP/1.1 requests
+### Stage 1: Identify the URI
+#### Stage 1a: HTTP/1.1 requests
 The URI is extracted from the `request-target` as defined by [RFC 7230](https://datatracker.ietf.org/doc/html/rfc7230#section-3.1.1). URIs in `origin-form` or `asterisk-form` are passed unchanged to stage 2. URIs in `absolute-form` have the protocol and authority removed to convert them to `origin-form` and are then passed to stage 2. URIs in `authority-form` are outside of the scope of this specification.
 
-### Stage 1b: HTTP/2 requests
+#### Stage 1b: HTTP/2 requests
 The URI is the `:path` pseudo header as defined by [RFC 7540](https://datatracker.ietf.org/doc/html/rfc7540#section-8.1.2.3) and is passed unchanged to stage 2.
 
-### Stage 1c: Other protocols
+#### Stage 1c: Other protocols
 Containers may support other protocols. Containers should extract an appropriate URI for the request from the protocol and pass it to stage 2.
 
-### Stage 2: Decoding of unreserved characters in `%nn` form
-URIs containing the following sequences must be rejected with a 400 response:
-- `"%2F"`
-- `"%5C"`
-- `"\"`
-
-Any `%nn` sequences encoding `unreserved` characters as defined by RFC 3986 must be decoded.
+### Stage 2: Decoding of unreserved characters.
+Characters encoded in `%nn` form, other than those identified as reserved by [RFC 3986 2.2](https://datatracker.ietf.org/doc/html/rfc3986#section-2.2) are decoded as octet sequences.
+Reserved characters are left in the `%nn` form.
 
 ### Stage 3: Collapse sequences of multiple `"/"` characters
 > **WARNING** Swapping the order of stage 3 and stage 4 may be significant. Consider `"/aaa/bbb//../"`.
@@ -38,8 +35,18 @@ Sequences of the form `"/" segment "/../"` must be replaced with `"/"`. If there
 ### Stage 5: Removal of path parameters
 Sequences of the form `"/" *(unreserved / pct-encoded / ":" / "@") sub-delim *(pchar) "/"` must have the characters from and including the `sub-delim` to the end of the segment removed.
 
-### Stage 6: Decoding of remaining `%nn` sequences
-Any remaining `%nn` sequences must be decoded.
+### Stage 6: Final Decoding of remaining `%nn` sequences
+Any remaining `%nn` sequences should be decoded, although some containers may be configured to leave some specific characters encoded (eg. the characters '/' and '%' may be left decoded by some container configuration).   The resulting octet sequence is converted to a character sequence using UTF-8 decoding.
 
-### Stage 7: Result
-The resulting URI is then used for all subsequent mapping (web applications, servlet, filters and security constraints).
+### Stage 7: Mapping URI to context and resource
+The decoded path is used to map the request to a context and resource within the context. This form of the URI path is used for all subsequent mapping (web applications, servlet, filters and security constraints).
+
+### Stage 8: Rejecting Suspicious Sequences
+If suspicious sequences are discovered during the prior decoding steps suspicious, the request can be rejected with a 400 bad request using the error handling of the matched context.  
+By default the set of rejected sequences must include:
+ + `%2F`, `%2f`
+ + `/.;`
+ + `/..;`
+ + `/%2E`, `%2e`
+ + `/%2E%2E`, `%2E%2e`, `%2e%2E`, `%2e%2e`
+ 
