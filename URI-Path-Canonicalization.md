@@ -58,5 +58,6 @@ By default the set of rejected sequences must include:
  + `/%2E%2E`, `/%2E%2e`, `/%2e%2E`, `/%2e%2e`
 > TODO should we also by default reject '\' and '%5c' ?
 > TODO should we also by default reject non visible and/or control characters ?
+> TODO if %2F is allowed, we may now have double '/', '/./' and '/../' segments in the URL, should stage 3 and 4 be re-run if this is allowed?
 A container or context may be configured to have a different set of rejected sequences.
  
